@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuclear WebList</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="fondo-sprites"></div>
+
+<button class="btn-mostrar-panel" onclick="document.body.classList.remove('modo-stream', 'modo-overlay')">Mostrar Panel</button>
+
+<div class="panel-controles" id="panel-controles">
+  <button class="btn-superior" id="btn-tema" title="Cambiar Tema">Tema</button>
+  <button class="btn-superior" id="btn-stream" title="Ocultar este panel">Ocultar</button>
+  
+  <h3>🔍 Filtrar Desafios</h3>
+
+  <input type="text" id="buscador" placeholder="Buscar por nombre, tag o personaje...">
+  
+  <div class="fila-filtros">
+    <select id="filtro-dificultad">
+      <option value="">Todas las dificultades</option>
+    </select>
+    <select id="filtro-personaje">
+      <option value="">Todos los personajes</option>
+    </select>
+  </div>
+
+  <div class="contenedor-tags" id="contenedor-tags"></div>
+  
+  <div class="fila-estado">
+    <span id="contador-progreso" style="font-weight: bold; color: var(--accent);">Cargando...</span>
+    <label class="toggle-ocultar">
+      <input type="checkbox" id="toggle-ocultos"> Ocultar Completados
+    </label>
+  </div>
+
+  <hr style="border-color: #888; margin: 15px 0;">
+
+  <h3>⚙️ Opciones</h3>
+  <div class="fila-botones" style="margin-top: 10px;">
+    <button class="btn-accion" id="btn-toggle-todo">📂 Abrir / Cerrar</button>
+    <button class="btn-accion" id="btn-exportar">💾 Guardar</button>
+    <button class="btn-accion" id="btn-importar">📂 Cargar</button>
+    <button class="btn-accion btn-peligro" id="btn-reset">✓ Borrar</button>
+  </div>
+  
+  <input type="file" id="input-file" accept=".json" style="display: none;">
+</div>
+
+<div id="overlay-reto-activo">
+  <h1 id="overlay-titulo">Reto Activo</h1>
+  <p id="overlay-personaje" style="font-weight: bold;">Personaje</p>
+  <p id="overlay-desc">Descripción...</p>
+  <div id="overlay-req" style="font-size: 1em; margin-top: 15px; color: var(--accent);"></div>
+  <button class="btn-accion" onclick="document.body.classList.remove('modo-overlay')" style="margin-top: 30px; max-width: 200px;">Volver a la Lista</button>
+</div>
+
+<div id="contenedor-principal"></div>
+<div class="sin-resultados" id="sin-resultados">No se encontraron desafios.</div>
+
+<div id="modal-importar" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:200; align-items:center; justify-content:center;">
+  <div style="background: var(--panel-bg); border:3px solid var(--accent); border-radius:15px; padding:20px; max-width:400px; width:90%; text-align:center;">
+    <h3 style="margin-top:0; color:var(--accent);">Importar progreso</h3>
+    <p>¿Qué quieres hacer con el archivo?</p>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+      <button class="btn-accion" id="btn-imp-reemplazar">Reemplazar todo</button>
+      <button class="btn-accion" id="btn-imp-anadir">Añadir / Mezclar</button>
+      <button class="btn-accion" id="btn-imp-cancelar">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
